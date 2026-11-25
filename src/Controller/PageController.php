@@ -51,23 +51,6 @@ class PageController extends AbstractController
     {
         return $this->render('page/testimonial.html.twig', []);
     }
-    
-    #[Route('/product', name: 'product')]
-    public function product(): Response
-    {
-        return $this->render('product/product.html.twig', []);
-    }
 
-    #[Route('/blog', name: 'blog')]
-    public function blog(): Response
-    {
-        return $this->render('blog/blog.html.twig', []);
-    }
-
-    #[Route('/detail', name: 'detail')]
-    public function detail(): Response
-    {
-        return $this->render('blog/detail.html.twig', []);
-    }
 }
 
