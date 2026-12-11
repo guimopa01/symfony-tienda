@@ -28,6 +28,7 @@
 
                 // Mostrar la ventana
                 infoProduct.modal('show');
+                // bootstrap.Modal.getOrCreateInstance(infoProduct[0]).show();
             })
             .catch(error => {
                 console.error('Error al cargar el producto:', error);
@@ -36,5 +37,6 @@
     // La ventana tiene un botón con la clase `closeInfoProduct` que haremos que esconda la modal
     $(".closeInfoProduct").click(function (e) {
         infoProduct.modal('hide');
+        // bootstrap.Modal.getOrCreateInstance(infoProduct[0]).hide();
     });
 })();
