@@ -41,4 +41,33 @@ class CartService{
         return array_sum($this->getCart());
 
     }
+
+    public function delete(int $id): bool {
+    
+    $cart = $this->getCart();
+
+    if (!array_key_exists($id, $cart)) {
+        return false;
+    }
+
+    unset($cart[$id]);
+    $this->getSession()->set(self::KEY, $cart);
+
+    return true;
+    }
+
+    public function update(int $id, int $quantity): bool {
+
+    $cart = $this->getCart();
+
+    if ($quantity < 1 || !array_key_exists($id, $cart)) {
+        return false;
+    }
+
+    $cart[$id] = $quantity;
+    $this->getSession()->set(self::KEY, $cart);
+
+    return true;
+
+    }
 }

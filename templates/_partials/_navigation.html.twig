@@ -13,7 +13,12 @@
                 <a href="{{ path('about') }}" class="nav-item nav-link {{ (app.request.attributes.get('_route') == 'about')  ? 'active': ''}}">About</a>
                 <a href="{{ path('service') }}" class="nav-item nav-link {{ (app.request.attributes.get('_route') == 'service')  ? 'active': ''}}">Service</a>
                 <a href="{{ path('product') }}" class="nav-item nav-link {{ (app.request.attributes.get('_route') == 'product')  ? 'active': ''}}">Product</a>
-                <a href="{{ path('cart') }}" class="nav-item nav-link {{ (app.request.attributes.get('_route') == 'cart')  ? 'active': ''}}"><i class="bi bi-cart me-2"></i>Cart</a>
+                <a href="{{ path('app_cart') }}" class="nav-item nav-link {{ (app.request.attributes.get('_route') == 'app_cart')  ? 'active': ''}}"><i class="bi bi-cart"></i>Cart <span id="cart-total-items">{{ cart.totalItems() }}</span></a>
+                
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('admin') }}" class="nav-item nav-link">Admin</a>
+                {% endif %}
+
                 <div class="nav-item dropdown">
                     <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
                     <div class="dropdown-menu m-0">
@@ -24,6 +29,12 @@
                         <a href="{{ path('detail') }}" class="dropdown-item">Blog Detail</a>
                     </div>
                 </div>
+                {% if app.user %}
+                    <a href="{{ logout_path() }}" class="nav-item nav-link">Logout</a>
+                {% else %}
+                    <a href="{{ path('app_login') }}" class="nav-item nav-link">Login</a>
+                    <a href="{{ path('app_register') }}" class="nav-item nav-link">Register</a>
+                {% endif %}
                 <a href="{{ path('contact') }}" class="nav-item nav-link nav-contact bg-primary text-white px-5 ms-lg-5">Contact <i class="bi bi-arrow-right"></i></a>
             </div>
         </div>

@@ -1,20 +1,49 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello CartController!{% endblock %}
+{% block title %}Cart{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <p id="empty-cart" {% if items is not empty %}class="d-none"{% endif %}>
+                Your cart is empty.
+            </p>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+            {% for item in items %}
+                <div id="item-{{ item.id }}" class="cart-item row g-0 bg-light mb-4 align-items-center">
+                    <div class="col-md-4">
+                        <img
+                            src="{{ asset('img/' ~ item.photo) }}"
+                            alt="{{ item.name }}"
+                            class="img-fluid w-100">
+                    </div>
+                    <div class="col-md-8 p-4">
+                        <h4 class="text-primary">{{ item.price }} €</h4>
+                        <h5>{{ item.name }}</h5>
+                        <p>Quantity: {{ item.quantity }}</p>
+                        <button
+                            type="button"
+                            class="btn btn-primary remove-from-cart"
+                            data-id="{{ item.id }}">
+                            Remove from cart
+                        </button>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>/workspaces/symfony-tienda/src/Controller/CartController.php</code></li>
-        <li>Your template at <code>/workspaces/symfony-tienda/templates/cart/index.html.twig</code></li>
-    </ul>
+        <div class="col-lg-4">
+            <div class="border-start border-5 border-primary ps-3 mb-4">
+                <h3>CART</h3>
+            </div>
+            <div class="bg-light p-4">
+                <h4 id="cart-total">Total {{ totalCart }} €</h4>
+                <button type="button" class="btn btn-primary mt-3">
+                    Checkout
+                </button>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}

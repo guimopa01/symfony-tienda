@@ -9,6 +9,7 @@ use App\Service\CartService;
 class ProductService{
 
     private $repository;
+    private $cart;
 
     public function __construct(ProductRepository $repository, CartService $cart)
     {
@@ -34,7 +35,9 @@ class ProductService{
     // Por defecto es 0
     $item["quantity"] = $this->cart->getCart()[$product->getId()] ?? 0;
     return $item;
-}   
+    }
+    
+    
 
 }
 
