@@ -1,6 +1,7 @@
 {% extends 'base.html.twig' %}
 {% block title %}Products{% endblock %}
 {% block body %}
+{% include '_partials/_carro.html.twig' %}
 {% include '_partials/_infoProducto.html.twig' %}
 <!-- Products Start -->
 <div class="container-fluid py-5">
@@ -19,6 +20,9 @@
                                 <h6 class="text-uppercase">{{ product.name }}</h6>
                                 <h5 class="text-primary mb-0">{{ product.price }} €</h5>
                                 <div class="btn-action d-flex justify-content-center">
+                                    <a class="btn btn-primary py-2 px-3 open-cart-product" href="#" data-id="{{ product.id }}">
+                                        <i class="bi bi-cart"></i>
+                                    </a>
                                     <a class="btn btn-primary py-2 px-3 open-info-product" href="#" data-id="{{ product.id }}">
                                         <i class="bi bi-eye"></i>
                                     </a>
