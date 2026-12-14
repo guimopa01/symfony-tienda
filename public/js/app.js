@@ -27,8 +27,8 @@
                 $(infoProduct).find("#productImage").attr("src", "/img/" + data.photo);
 
                 // Mostrar la ventana
-                //infoProduct.modal('show');
-                bootstrap.Modal.getOrCreateInstance(infoProduct[0]).show();
+                infoProduct.modal('show');
+                //bootstrap.Modal.getOrCreateInstance(infoProduct[0]).show();
             })
             .catch(error => {
                 console.error('Error al cargar el producto:', error);
@@ -36,7 +36,7 @@
     });
     // La ventana tiene un botón con la clase `closeInfoProduct` que haremos que esconda la modal
     $(".closeInfoProduct").click(function (e) {
-        //infoProduct.modal('hide');
+        infoProduct.modal('hide');
         bootstrap.Modal.getOrCreateInstance(infoProduct[0]).hide();
         // data-bs-dismiss="modal" En open y close de infoproduct y cart si no funciona el boton
     });
@@ -65,8 +65,8 @@
                 cartModal.find("img").attr("src", "/img/" + data.photo).attr("alt", data.name);
                 cartModal.find("#quantity").val(data.quantity).data("id", data.id);
                 $("#cart-total-items").text(data.totalItems);
-                //cartModal.modal('show');
-                bootstrap.Modal.getOrCreateInstance(cartModal[0]).show();
+                cartModal.modal('show');
+                //bootstrap.Modal.getOrCreateInstance(cartModal[0]).show();
             })
             .catch(error => {
                 console.error("Error al añadir el producto al carrito:", error);
@@ -74,8 +74,8 @@
     });
 
     $(".closeCart").click(function (e) {
-        //cartModal.modal("hide");
-        bootstrap.Modal.getOrCreateInstance(cartModal[0]).hide();
+        cartModal.modal("hide");
+        //bootstrap.Modal.getOrCreateInstance(cartModal[0]).hide();
     });
 
     cartModal.find(".update").click(function (event) {
