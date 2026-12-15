@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Repository\ProductRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
@@ -11,9 +12,11 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 class PageController extends AbstractController
 {
     #[Route('/', name: 'index')]
-    public function index(): Response
+    public function index(ProductRepository $productRepository): Response
     {
-        return $this->render('page/index.html.twig', []);
+        return $this->render('page/index.html.twig', [
+            'products' => $productRepository->findAll(),
+        ]);
     }
 
     #[Route('/about', name: 'about')]
